@@ -9,6 +9,25 @@
 
 I record my weekly activities in this notebook. My dissertation objective is to design and prototype a framework integrating C2PA content credentials with EBSI to establish a verifiable chain of trust for digital content. I maintain my [dissertation sources](https://github.com/joaovarela14/Thesis_Latex) separately and use Overleaf for shared writing.
 
+## Week 08 — EBSI integration, architecture consolidation, and literature review
+
+**16–22 November 2026**
+
+### Activities completed
+
+- I discussed the publication workflow with Professor Paulo Bartolomeu and Professor André Zúquete. I clarified that a published version may group several edits, described through manual free text and combinable categories. I retained explicit parent references and distinguished a descriptive, verifiable history from the ability to recover every earlier image. I also presented the local Besu experiment and prioritised exploration of the new EBSI sandbox.
+- I consolidated an EBSI-targeted architecture combining C2PA, external Citizen Card signing, Track and Trace, a proposed Provenance VC from an accredited issuer, independent timestamping, and preserved verification evidence. I documented six editing categories, their mapping to native C2PA actions and a versioned project assertion, and the distinction between source origin, AI use in the current edit, and known lineage. I checked the representation against the specification and SDK code. The design preserves signed parent references and evidence without requiring an archive of all previous image files; missing historical pixels cannot be reconstructed or revalidated.
+- I revised the architecture diagrams to explain identity, temporal evidence, publication, and preservation, then prepared an EBSI overview and a simplified presentation view. I prepared the third PDE presentation on methodology, architecture, and planned evaluation, retaining the established template and three-slide format. These diagrams describe the proposed system rather than completed integration.
+- I substantially revised the dissertation's literature review, comparing identity and authority, distributed provenance records, historical verification, and security limitations. I incorporated the updated EBSI services, analysed the full C2PA security study and remaining cited studies, and qualified claims about timestamps, revocation, and comparator limitations. I compiled and checked the revised text, resolving citation issues and reducing the bibliography to 48 references. I kept the proposed architecture out of the dissertation chapter at this stage.
+- I configured the EBSI sandbox wallet and identifier and enabled Track and Trace. On 22 November, I completed its basic tutorial through a local client in the preproduction instance: I committed and revealed the hash of an existing JPEG, added a verification event, and retrieved the document, event, and access information through public API reads without a wallet or read token. All three write transactions were confirmed. I did not edit or sign the image again, and this tutorial did not demonstrate the full C2PA publication payload or version-linking workflow.
+- I documented the API calls and transaction costs; the three tutorial writes consumed a total of 0.000000000009135455 EBSI tokens, excluding earlier setup. I also reviewed official Citizen Card contactless support and reader compatibility, distinguishing CAN from the signature PIN. Physical-card signing and C2PA certificate acceptance remain untested.
+
+### Ongoing work and next steps
+
+- I will continue studying the EBSI sandbox, including its Timestamp service, and distinguish its guarantees from the independent RFC 3161 TSA proposed in the architecture.
+- I will specify the publication payload and assess its size, including parent references, editing declarations, commitments, and the copied C2PA signature and context. Institutional accreditation, Provenance VC issuance, and the complete verification workflow remain to be demonstrated.
+- I will validate Citizen Card signing when the reader is available, assessing the signature, certificate profile, and trust separately. Further operational experiments will follow the agreed scope and authorisation.
+
 ## Week 07 — PKCS#11 signing and content-versioning architecture
 
 **9–15 November 2026**
