@@ -9,6 +9,39 @@
 
 I record my weekly activities in this notebook. My dissertation objective is to design and prototype a framework integrating C2PA content credentials with EBSI to establish a verifiable chain of trust for digital content. I maintain my [dissertation sources](https://github.com/joaovarela14/Thesis_Latex) separately and use Overleaf for shared writing.
 
+## Week 10 — Edufiable demonstration, Blockchain Confluence, and signing preparation
+
+**30 November–6 December 2026**
+
+### Activities completed
+
+- I visited a Loja do Cidadão to activate my Citizen Card's digital-signature certificate, a prerequisite for the planned physical signing tests with the external signer and experimental SDK. This addressed an operational dependency.
+- I continued improving and preparing the Edufiable demonstration with the updated Triveria environment. I prepared three university accounts, academic credential examples, and a repeatable startup procedure. I exercised issuance, claiming, and presentation, and confirmed credential receipt and presentation from the Android wallet. The demonstration used an issuer without EBSI accreditation; institutional trust-chain validation remained unresolved.
+- I investigated multiwallet interoperability with TechMinho, corrected inconsistent credential expiry values, and identified remaining metadata and credential-schema incompatibilities. The mobile claim failed, and an invalid-token test exposed inadequate verification in the existing presentation callback. These findings provided concrete requirements for the thesis verifier: check signatures and authority explicitly, distinguish protocol success from verified trust, and handle incompatible or missing evidence.
+- On 3–4 December, I participated in [Blockchain Confluence 2026 in Alcobaça](https://blockchainconfluence.pt/#blockchain_confluence), representing WP9 at our stand and preparing the PPS34 Edufiable demonstration. The event brought together academic and industry work, including Blockchain.PT demonstrations. Preparing and explaining the credential lifecycle provided practical reference material for the thesis's issuer, holder, and verifier roles, wallet integration, and EBSI dependencies. Edufiable remains a separate academic-credentials platform rather than the content-provenance prototype.
+- I received confirmation from EBSI support that Universidade de Aveiro's organisation identifier was registered in preproduction. I also followed up with Professor André Zúquete about the dual-interface reader; he confirmed it had been ordered but had not yet arrived.
+
+### Ongoing work and next steps
+
+- I will test signing with my activated Citizen Card and assess the signature, certificate policy, and trust separately. Contactless operation remains to be demonstrated when the reader is available.
+- I will use the Edufiable integration findings to refine the thesis's identity, authority, interoperability, and error-handling requirements, while continuing work on EBSI Timestamp, independent TSA evidence, and the complete publication payload.
+
+## Week 09 — Citizen Card certificate compatibility and experimental C2PA SDK
+
+**23–29 November 2026**
+
+### Activities completed
+
+- I investigated physical Citizen Card access through the contact reader and official middleware. I resolved runtime compatibility issues sufficiently to inspect real certificates and available mechanisms. The observed signing certificates lacked the usual C2PA Key Usage/Extended Key Usage profile, so reading the card and identifying a supported algorithm did not establish that the standard signing workflow would accept its certificate.
+- I prepared an isolated experimental integration of the external signer, C2PA CLI, and SDK. I added explicit acceptance of an individually selected certificate for claim signing, with separate publisher and consumer policies. I retained signature, content-binding, and assertion checks; this local acceptance policy does not confer public trust or institutional accreditation.
+- I validated the experimental implementation with 70 Rust tests and 32 JPEG integration checks, including invalid signatures, altered content, certificate-selection errors, and removal of explicit acceptance. These were software tests. I also inspected an RSA Citizen Card certificate and prepared the physical signing procedure, but had not yet confirmed a completed card signature or a card-signed C2PA image.
+- I began restoring Edufiable for the PPS34 demonstration, checking local university creation and credential preparation and identifying unavailable legacy Triveria endpoints. I prepared a request for updated integration access. This work exposed practical service and wallet dependencies relevant to the thesis's planned credential and EBSI integration.
+
+### Ongoing work and next steps
+
+- I will complete certificate activation and physical signing tests, distinguishing mathematical signature validity, C2PA certificate compatibility, and the verifier's explicit trust decision.
+- I will continue restoring the Edufiable issuance, mobile claiming, and presentation workflow with the provider's updated environment, keeping demonstration functionality separate from accredited issuer status.
+
 ## Week 08 — EBSI integration, architecture consolidation, and literature review
 
 **16–22 November 2026**
