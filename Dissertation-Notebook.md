@@ -9,6 +9,24 @@
 
 I record my weekly activities in this notebook. My dissertation objective is to design and prototype a framework integrating C2PA content credentials with EBSI to establish a verifiable chain of trust for digital content. I maintain my [dissertation sources](https://github.com/joaovarela14/Thesis_Latex) separately and use Overleaf for shared writing.
 
+## Week 11 — Physical Citizen Card signing and EBSI Timestamp validation
+
+**7–13 December 2026**
+
+### Activities completed
+
+- On 7 December, I signed a controlled message and a C2PA JPEG using the official key of my 2026 Citizen Card through the contact reader, PKCS#11 middleware, external signer, and experimental SDK. I verified the message and extracted C2PA signature independently with OpenSSL using ES256. I supplied the missing public intermediate certificates required by the signer without changing the card's certificate or exporting its private key.
+- On 11 December, I repeated the physical signing workflow with an older Citizen Card whose signing certificate was issued in 2021, using RSA-PSS/PS256. The same implementation selected the appropriate algorithm from the chosen certificate and available mechanisms without code changes or recompilation. Both physical experiments succeeded, demonstrating the two tested card generations rather than compatibility with every card.
+- I confirmed that altered signatures and content were rejected. The experimental verifier accepted the signed images after explicit certificate acceptance; this does not establish public trust or historical validity.
+- On 12 December, I completed the EBSI Timestamp tutorial, registering and publicly retrieving two versions of the same record. I confirmed that the first remained available after adding the second and documented the transaction costs.
+- I consolidated the signing results and SDK changes into technical documentation for later dissertation writing. I also prepared an English working draft describing the EBSI procedures, results, costs, and limitations, and revised the fourth PDE presentation to show the separate C2PA, Citizen Card, and EBSI results and remaining dependencies.
+
+### Ongoing work and next steps
+
+- I will validate Citizen Card signing over NFC and develop the intended user interface, preserving explicit certificate selection and independent consumer acceptance.
+- I will connect signed publications and editorial parent references to the EBSI registration profile, assess the complete payload, and integrate the proposed Provenance VC and independent RFC 3161 TSA evidence. The signing and ledger experiments remain separate component tests.
+- I will clarify the available issuer-accreditation route with EBSI support. Successful sandbox registration and public reads do not demonstrate an accredited issuer or the complete trust chain.
+
 ## Week 10 — Edufiable demonstration, Blockchain Confluence, and signing preparation
 
 **30 November–6 December 2026**
